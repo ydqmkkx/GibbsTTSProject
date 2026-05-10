@@ -1,0 +1,144 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="generator" content="Hugo 0.88.1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+    href="https://fonts.googleapis.com/css?family=Roboto:300,400,700"
+    rel="stylesheet"
+    type="text/css"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/normalize.css" />
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body data-new-gr-c-s-check-loaded="14.1091.0" data-gr-ext-installed="">
+    <div class="container">
+      <header role="banner"></header>
+      <main role="main">
+        <article itemscope="" itemtype="https://schema.org/BlogPosting">
+          <div class="container pt-5 mt-5 shadow p-5 mb-5 bg-white rounded">
+            <div class="text-center">
+              <h2>
+                <span style="font-weight: 760">Kinetic-Optimal Scheduling with Moment Correction for Metric-Induced Discrete Flow Matching in Zero-Shot Text-to-Speech</span>
+              </h2>
+            </div>
+            <p>
+              <b>Abstract.</b>
+              Metric-induced discrete flow matching (MI-DFM) exploits token-latent geometry for discrete generation, but its practical use is limited by two issues: heuristic schedulers requiring hyperparameter search, and finite-step path-tracking error from its first-order continuous-time Markov chain (CTMC) solver. We address both issues. First, we derive a kinetic-optimal scheduler for prescribed scalar-parameterized probability paths, and instantiate it for MI-DFM as a training-free numerical schedule that traverses the path at constant Fisher–Rao speed. Second, we introduce a finite-step moment correction that adjusts the jump probability while preserving the CTMC jump destination distribution. We validate the resulting method, GibbsTTS, on codec-based zero-shot text-to-speech (TTS). Under controlled comparisons with a unified architecture and large-scale dataset, GibbsTTS achieves the best objective naturalness and is preferred in subjective evaluations over masked discrete generative baselines. Additionally, in comparison with the evaluated state-of-the-art TTS systems, GibbsTTS shows strong speaker similarity, achieving the highest similarity on three of four test sets and ranking second on the fourth.
+            </p>
+          </div>
+
+          <div class="container pt-5 mt-5 shadow p-5 mb-5 bg-white rounded">
+
+            <p style="text-align: center">
+              <img src="asset/architecture.png" height="600" width="640"
+                class="img-fluid" />
+            </p>
+            <p style="text-align: center;">
+              Architecture of the proposed GibbsTTS model.
+            </p>
+          </div>
+
+          <p>
+              The samples are from the subjective evaluations.
+          </p>
+          <p>
+              The model names are kept consistent with our paper. For example, in “MI-DFM (GibbsTTS) + Numerical KO”, “MI-DFM” denotes the generative method, while “Numerical KO” refers to the employed time scheduler. “MaskGCT (original)” indicates the officially released open-source implementation of MaskGCT.
+          </p>
+
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#seed-tts-eval"
+                type="button"
+                role="tab"
+              >
+                SEED-TTS-Eval
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#cv3-eval"
+                type="button"
+                role="tab"
+              >
+                CV3-Eval
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="myTabContent">
+            <div
+              id="seed-tts-eval"
+              role="tabpanel"
+              class="tab-pane fade show active container pt-5 shadow p-5 mb-5 bg-white rounded"
+            >
+              <h2 id="seed-tts-eval" style="text-align: center">
+                SEED-TTS-Eval
+              </h2>
+            </div>
+
+            <div
+              id="cv3-eval"
+              role="tabpanel"
+              class="tab-pane fade container pt-5 shadow p-5 mb-5 bg-white rounded"
+            >
+              <h2 id="cv3-eval" style="text-align: center">
+                CV3-Eval
+              </h2>
+            </div>
+
+
+    <template id="prompt-template">
+      <div class="card card-body ditto-card">
+        <div>
+          <p class="ditto-prompt-text"><strong>Prompt Text</strong>: <span></span></p>
+          <p class="ditto-text"><strong>Text</strong>: <span></span></p>
+        </div>
+        <div class="collapse multi-collapse ditto-sample-box">
+          <div class="table-responsive pt-3">
+            <table class="table dynamically-generated-table-1">
+              <thead>
+                </thead>
+              <tbody>
+                </tbody>
+            </table>
+
+            <table class="table dynamically-generated-table-2" style="margin-top: 1rem;"> <thead>
+                </thead>
+              <tbody>
+                </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </template>
+    <div id="fab" class="fab">
+      <a class="mainop" href="#myTab">
+        <i class="bi bi-arrow-bar-up"></i>
+      </a>
+    </div>
+  </body>
+</html>
+
