@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open TTS Leaderboard | GibbsTTS</title>
+    <style>
+      body { margin: 0; padding: 32px 20px; background: #f6f7fb; color: #252638; font: 17px/1.6 system-ui, sans-serif; }
+      main { max-width: 620px; margin: 10vh auto; padding: 32px; background: white; border-radius: 16px; }
+      h1 { font-size: 28px; line-height: 1.25; }
+      a { color: #58449b; }
+      .note { color: #555568; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Open TTS Leaderboard</h1>
+      <p>Opening the leaderboard…</p>
+      <p><a id="target" href="https://hf-audio-open-tts-leaderboard.hf.space/?languages=en,zh">Continue to the leaderboard</a></p>
+      <p class="note">For the comparison used here, select Voice cloning, English and Chinese, and the Seed-TTS, CV3-Eval and MiniMax datasets. The current link preselects the languages; select the remaining filters on the leaderboard.</p>
+      <p><a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open leaderboard homepage</a> · <a href="../">Back to GibbsTTS</a></p>
+      <noscript><p>Use the link above to open the leaderboard.</p></noscript>
+    </main>
+    <script>
+      // Update this URL when a new, verified filtered share link is available.
+      // Keep this page's address stable so printed QR codes continue to work.
+      const target = "https://hf-audio-open-tts-leaderboard.hf.space/?languages=en,zh";
+      document.getElementById("target").href = target;
+      window.location.replace(target);
+    </script>
+  </body>
+</html>
