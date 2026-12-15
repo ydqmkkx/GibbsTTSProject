@@ -1,0 +1,57 @@
+name: Check GibbsTTS leaderboard
+run-name: Leaderboard · ${{ inputs.mode || 'scheduled check and repair' }}
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run mode
+        type: choice
+        default: check
+        options:
+          - check
+          - test-renewal
+          - repair
+
+concurrency:
+  group: gibbstts-leaderboard
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    if: github.repository == 'ydqmkkx/GibbsTTSProject' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            leaderboard
+      - name: Install Playwright for preinstalled Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/monitor"
+          "$RUNNER_TEMP/monitor/bin/python" -m pip install playwright==1.62.0
+      - name: Read-only check or renewal test
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'repair'
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          args=()
+          if [[ "$MODE" == test-renewal ]]; then
+            args+=(--test-renewal)
+          fi
+          "$RUNNER_TEMP/monitor/bin/python" -u .github/scripts/leaderboard.py "${args[@]}"
+      - name: Check, repair if necessary and verify GitHub Pages
+        if: github.event_name == 'schedule' || inputs.mode == 'repair'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "$RUNNER_TEMP/monitor/bin/python -u .github/scripts/leaderboard.py --publish"
